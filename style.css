@@ -1,0 +1,119 @@
+/* General styles for the root container */
+#vv--root {
+    width: calc((100vw - var(--sheldWidth)) / 2);
+    filter: drop-shadow(1px 1px 2px var(--black50a));
+    overflow: hidden;
+    bottom: 0;
+    border-radius: 10px;
+    border: 1px solid var(--SmartThemeBorderColor);
+    backdrop-filter: blur(var(--SmartThemeBlurStrength));
+    background-color: var(--SmartThemeBlurTintColor);
+    padding: 5px;
+    display: flex;
+    max-height: calc(100svh - var(--topBarBlockSize));
+    position: fixed;
+    margin: 0;
+    top: var(--topBarBlockSize);
+    right: 0;
+    left: unset;
+    padding-top: 30px; /* Space for controls */
+    flex-flow: column;
+    color: var(--SmartThemeBodyColor);
+    z-index: 30;
+}
+
+#vv--root.vv--maximized {
+    width: 100vw;
+    height: calc(100svh - var(--topBarBlockSize));
+}
+
+/* Top-level controls container */
+#vv--root > .vv--controls {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+#vv--root > .vv--controls > div {
+    cursor: pointer;
+    opacity: 0.7;
+    font-size: 1.2em;
+}
+#vv--root > .vv--controls > div:hover {
+    opacity: 1;
+}
+#vv--root > .vv--controls > .vv--move {
+    cursor: grab;
+}
+
+
+/* Main content area */
+#vv--root > .vv--content {
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 5px; /* for scrollbar */
+    flex-grow: 1;
+}
+
+/* A single clipboard item entry */
+.vv--entry {
+    margin: 0.5em 0.25em;
+    border: 1px solid var(--SmartThemeBorderColor);
+    border-radius: 5px;
+    background-color: var(--black20a);
+}
+
+.vv--entry > .vv--title {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    font-weight: bold;
+    gap: 0.5em;
+    padding: 5px;
+    background-color: var(--black20a);
+    border-bottom: 1px solid var(--SmartThemeBorderColor);
+}
+
+.vv--entry > .vv--title > .vv--label {
+    flex-grow: 1;
+}
+
+.vv--entry > .vv--title > .vv--action {
+    cursor: pointer;
+    opacity: 0.6;
+    padding: 0 5px;
+}
+.vv--entry > .vv--title > .vv--action:hover {
+    opacity: 1;
+}
+
+/* The textarea for content */
+.vv--textarea {
+    width: 100%;
+    box-sizing: border-box;
+    border: none;
+    background-color: transparent;
+    color: var(--SmartThemeBodyColor);
+    padding: 8px;
+    font-family: inherit;
+    font-size: 0.9em;
+    resize: none;
+    overflow-y: auto; /* Show scrollbar when needed */
+}
+
+.vv--textarea:focus {
+    outline: none;
+    background-color: var(--black20a);
+}
+
+/* Responsive adjustments */
+@media screen and (max-width: 1000px) {
+    body #vv--root {
+        top: var(--topBarBlockSize);
+        width: 100svw;
+        max-width: 100svw;
+    }
+}

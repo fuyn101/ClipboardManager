@@ -1,12 +1,11 @@
 {
-    "display_name": "Template Extension",
-    "loading_order": 1,
+    "display_name": "SillyTavern-ClickBoard",
+    "loading_order": 100,
     "requires": [],
     "optional": [],
-    "js": "dist/index.js",
-    "css": "",
-    "author": "Cohee1207",
-    "version": "1.0.0",
-    "homePage": "https://github.com/SillyTavern/Extension-WebpackTemplate",
-    "auto_update": true
+    "js": "index.js",
+    "css": "style.css",
+    "author": "LenAnderson",
+    "version": "2.7.0",
+    "homePage": "https://github.com/LenAnderson/SillyTavern-Variable-Viewer"
 }
